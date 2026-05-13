@@ -42,7 +42,8 @@ def get_vsphere_connection():
         connection = SmartConnect(
             host=os.getenv("VSPHERE_HOST", "vmw-vcsa01.mont.vsphere"),
             user=os.getenv("VSPHERE_USERNAME"),
-            pwd=os.getenv("VSPHERE_PASSWORD")
+            pwd=os.getenv("VSPHERE_PASSWORD"),
+            disableSslCertValidation=True
         )
     return connection
 
