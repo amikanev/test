@@ -1,0 +1,22 @@
+{
+  "template_name": "Kali-Test",
+  "clone_tasks": [
+    {
+      "source_vm_name": "Kiberpoligon-RVision-Kali",
+      "target_vm_name": "Kiberpoligon-RVision-Kali",
+      "new_folder": "RV-Stands",
+      "power_on": false,
+      "network": [
+        {
+          "start": 1850,
+          "step": 1,
+          "keep_original_mac": true
+        }
+      ],
+      "count": 2,
+      "start_index": 1
+    }
+  ],
+  "created_at": "2026-05-08T11:37:47.812400",
+  "version": "1.0"
+}

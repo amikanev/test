@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vSphere VM Cloner</title>
+    <link rel="stylesheet" href="/static/css/style.css?v={{ static_version }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>VM Cloner</h1>
+            <div class="header-buttons">
+                <button class="btn btn-success" id="saveConfigBtn">Сохранить конфиг</button>
+                <button class="btn btn-primary" id="startBtn">Начать клонирование</button>
+                <button class="btn btn-danger" id="stopBtn">Остановить</button>
+            </div>
+        </div>
+
+        <div class="main-layout">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Конфигурации</h2>
+                </div>
+                <div class="panel-content">
+                    <div class="configs-list" id="configsList">
+                        <div class="empty-state">Загрузка конфигов...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Задачи клонирования</h2>
+                    <button class="btn btn-secondary" id="addTaskBtn">+ Добавить машину (задачу)</button>
+                </div>
+                <div class="panel-content" id="tasksContainer"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Управление и логи</h2>
+                    <button class="refresh-vms-btn" id="refreshVMsBtn">Обновить</button>
+                </div>
+                <div class="panel-content">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="created" onclick="switchTab('created')">Созданные машины</button>
+                        <button class="tab-btn" data-tab="logs" onclick="switchTab('logs')">Логи</button>
+                    </div>
+                    
+                    <div id="created-tab" class="tab-content active">
+                        <div class="created-vms-list" id="createdVMsList">
+                            <div class="empty-created-vms">Нет найденных машин. Загрузите конфиг и обновите.</div>
+                        </div>
+                    </div>
+                    
+                    <div id="logs-tab" class="tab-content">
+                        <div class="progress-bar" id="progressBar" style="display: none;">
+                            <div class="progress-fill" id="progressFill">0%</div>
+                        </div>
+                        <div class="logs-header" style="margin-bottom: 12px;">
+                            <button class="clear-logs-btn" id="clearLogsBtn">Очистить логи</button>
+                        </div>
+                        <div class="logs-container" id="logsContainer">
+                            <div class="log-entry">
+                                <span class="log-time">Сейчас</span>
+                                <span class="log-message">Ожидание задач...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="saveModal" class="modal">
+        <div class="modal-content">
+            <h3>Сохранить конфиг</h3>
+            <input type="text" id="configName" placeholder="Название конфига (например, Kali-Test)" autocomplete="off">
+            <input type="text" id="templateName" placeholder="Template name (optional)" autocomplete="off">
+            <div class="modal-buttons">
+                <button onclick="closeSaveModal()">Отмена</button>
+                <button onclick="saveCurrentConfig()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js?v={{ static_version }}"></script>
+</body>
+</html>
